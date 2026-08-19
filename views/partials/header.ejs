@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CartiFy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+
+<header class="w-full border-b bg-white">
+    <div class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
+
+        <a href="/shop" class="text-3xl font-semibold">CartiFy</a>
+
+        <% var loggedin = typeof loggedin !== "undefined" ? loggedin:true %>
+
+        <% if(loggedin){ %>
+            <div class="flex gap-5 text-sm font-medium">
+                <a href="/shop" class="hover:text-blue-600 transition">Shop</a>
+                <a href="/cart" class="hover:text-blue-600 transition">Cart</a>
+                <a href="/users/profile" class="hover:text-blue-600 transition">My Account</a>
+                <a href="/users/logout" class="text-red-500 hover:text-red-600 transition">Logout</a>
+            </div>
+        <% } %>
+
+    </div>
+</header>

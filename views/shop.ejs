@@ -1,0 +1,144 @@
+<%- include("./partials/header") %>
+
+<% if(success.length>0){ %>
+    <div class="absolute top-5 left-1/2 -translate-x-1/2 -translate-y-1/2 p-3 rounded-md bg-blue-500">
+        <span class="inline-block mt-1 mb-1 text-white">
+            <%= success %>
+        </span>
+    </div>
+<% } %>
+
+<div class="w-full min-h-screen flex items-start px-20 py-20">
+
+    <!-- Sidebar -->
+    <div class="w-[25%] h-screen flex flex-col items-start">
+
+        <div class="flex items-center gap-2">
+            <h3 class="font-medium">Sort by</h3>
+
+            <form action="/shop" method="GET">
+                <select
+                    class="border border-zinc-300 px-2 py-1 rounded"
+                    name="sortby"
+                    onchange="this.form.submit()">
+
+                    <option value="popular">Popular</option>
+                    <option value="newest">Newest</option>
+                    <option value="priceLow">Price: Low to High</option>
+                    <option value="priceHigh">Price: High to Low</option>
+
+                </select>
+            </form>
+        </div>
+
+        <div class="flex flex-col mt-20">
+            <a class="block w-fit mb-2 hover:text-blue-500" href="#">
+                New Collection
+            </a>
+
+            <a class="block w-fit mb-2 hover:text-blue-500" href="#">
+                All Products
+            </a>
+
+            <a class="block w-fit mb-2 hover:text-blue-500" href="#">
+                Discounted Products
+            </a>
+        </div>
+
+        <div class="mt-32">
+            <h3 class="font-medium mb-3">Filter by :</h3>
+
+            <a class="block w-fit mb-2 hover:text-blue-500" href="#">
+                Availability
+            </a>
+
+            <a class="block w-fit mb-2 hover:text-blue-500" href="#">
+                Discount
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Products -->
+    <div class="w-[75%]">
+
+        <div class="flex flex-wrap gap-6">
+
+            <% products.forEach(function(product){ %>
+
+                <div class="w-60 rounded-lg overflow-hidden shadow bg-white">
+
+                    <!-- Image -->
+                    <div
+                        class="w-full h-52 flex items-center justify-center"
+                        style="background-color:<%= product.bgcolor || '#f4f4f5' %>">
+
+                        <% if(product.image){ %>
+
+                            <% if(product.imageType){ %>
+
+                                <img
+                                    src="data:<%= product.imageType %>;base64,<%= product.image.toString('base64') %>"
+                                    alt="<%= product.name %>"
+                                    class="w-full h-full object-cover">
+
+                            <% } else { %>
+
+                                <img
+                                    src="data:image/jpeg;base64,<%= product.image.toString('base64') %>"
+                                    alt="<%= product.name %>"
+                                    class="w-full h-full object-cover">
+
+                            <% } %>
+
+                        <% } else { %>
+
+                            <span class="text-gray-400">
+                                No Image
+                            </span>
+
+                        <% } %>
+
+                    </div>
+
+                    <!-- Bottom Panel -->
+                    <div
+                        class="flex justify-between items-center px-4 py-4"
+                        style="
+                            background-color:<%= product.panelcolor || '#ffffff' %>;
+                            color:<%= product.textcolor || '#000000' %>;
+                        ">
+
+                        <div>
+
+                            <h3 class="font-semibold text-lg">
+                                <%= product.name %>
+                            </h3>
+
+                            <p class="text-sm">
+                                ₹ <%= product.price %>
+                            </p>
+
+                        </div>
+
+                        <a
+                            href="/addtocart/<%= product._id %>"
+                            class="w-8 h-8 rounded-full bg-white shadow flex items-center justify-center text-xl font-bold hover:bg-black hover:text-white transition">
+
+                            +
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include("./partials/footer") %>

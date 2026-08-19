@@ -1,0 +1,176 @@
+<%- include("./partials/header") %>
+
+<div class="w-full px-14 py-12">
+
+    <h1 class="text-6xl font-semibold mb-12">
+        Your Cart
+    </h1>
+
+    <% if(cart.length === 0){ %>
+
+        <div class="bg-zinc-100 rounded-xl py-24 text-center">
+
+            <h2 class="text-3xl font-semibold">
+                Your Cart is Empty 🛒
+            </h2>
+
+            <a href="/shop"
+                class="inline-block mt-8 px-7 py-3 bg-black text-white rounded-lg">
+                Continue Shopping
+            </a>
+
+        </div>
+
+    <% } else { %>
+
+    <% let total = 0; %>
+
+    <div class="flex items-start gap-10">
+
+        <!-- Left -->
+
+        <div class="w-[68%] flex flex-col gap-5">
+
+            <% cart.forEach(function(product){ %>
+
+            <% total += (product.price-product.discount) %>
+
+            <div class="bg-zinc-100 rounded-xl px-8 py-5 flex items-center justify-between">
+
+                <div class="flex items-center gap-8">
+
+                    <!-- Image -->
+
+                    <div
+                        style="background-color:<%= product.bgcolor %>"
+                        class="w-28 h-28 rounded-lg overflow-hidden flex items-center justify-center">
+
+                        <img
+                            src="data:image/jpeg;base64,<%= product.image.toString('base64') %>"
+                            class="w-full h-full object-cover">
+
+                    </div>
+
+                    <!-- Details -->
+
+                    <div>
+
+                        <h2 class="text-2xl font-semibold">
+                            <%= product.name %>
+                        </h2>
+
+                        <div class="flex items-center gap-3 mt-3">
+
+                            <h3 class="text-xl font-semibold text-green-600">
+                                ₹<%= product.price-product.discount %>
+                            </h3>
+
+                            <% if(product.discount>0){ %>
+
+                            <span class="line-through text-gray-400 text-lg">
+                                ₹<%= product.price %>
+                            </span>
+
+                            <% } %>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Quantity UI -->
+
+                <div class="flex items-center gap-3">
+
+                    <button
+                        class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-xl shadow">
+
+                        -
+
+                    </button>
+
+                    <div
+                        class="px-4 py-1 bg-white rounded-md shadow">
+
+                        01
+
+                    </div>
+
+                    <button
+                        class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-xl shadow">
+
+                        +
+
+                    </button>
+
+                </div>
+
+                <!-- Remove -->
+
+                <a
+                    href="/removefromcart/<%= product._id %>"
+                    class="text-red-500 hover:underline">
+
+                    Remove
+
+                </a>
+
+            </div>
+
+            <% }) %>
+
+        </div>
+
+        <!-- Right -->
+
+        <div class="w-[32%]">
+
+            <div class="bg-zinc-100 rounded-xl p-8">
+
+                <h2 class="text-4xl font-semibold mb-8">
+                    Order Summary
+                </h2>
+
+                <div class="flex justify-between text-lg mb-4">
+
+                    <span>Total Items</span>
+
+                    <span>
+                        <%= cart.length %>
+                    </span>
+
+                </div>
+
+                <hr>
+
+                <div class="flex justify-between mt-6">
+
+                    <span class="text-3xl font-semibold">
+                        Total
+                    </span>
+
+                    <span class="text-3xl font-semibold">
+                        ₹<%= total %>
+                    </span>
+
+                </div>
+
+                <button
+                    class="w-full mt-8 py-4 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xl">
+
+                    Checkout
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <% } %>
+
+</div>
+
+<%- include("./partials/footer") %>
